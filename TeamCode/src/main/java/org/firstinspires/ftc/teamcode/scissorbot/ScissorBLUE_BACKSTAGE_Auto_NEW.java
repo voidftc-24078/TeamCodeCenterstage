@@ -3,9 +3,9 @@ package org.firstinspires.ftc.teamcode.scissorbot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-@Autonomous(name = "BLUE_BACKSTAGE_Auto")
+@Autonomous(name = "BLUE_BACKSTAGE_Auto_NEW")
 public class ScissorBLUE_BACKSTAGE_Auto_NEW extends ScissorBaseAuto {
-    private static final char parkDir = 'L';
+    private static final char parkDir = 'R';
 
     private float apriltagOffset = 0f;
 
@@ -37,7 +37,7 @@ public class ScissorBLUE_BACKSTAGE_Auto_NEW extends ScissorBaseAuto {
         encoderDrive(0500,0,48,48,0, 15);
         totalApriltagOffset = 2+apriltagOffset;
         encoderDrive(0500,totalApriltagOffset,totalApriltagOffset,totalApriltagOffset,totalApriltagOffset,15);
-        turnToHeading(90);
+        turnToHeading(-90);
         // now place the pixel
         goUp();
         adjustScissor(0.4, 0.2);

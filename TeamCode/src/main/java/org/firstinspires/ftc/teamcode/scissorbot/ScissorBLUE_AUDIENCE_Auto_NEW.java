@@ -2,10 +2,10 @@ package org.firstinspires.ftc.teamcode.scissorbot;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-@Autonomous(name = "BLUE_AUDIENCE_Auto")
+@Autonomous(name = "BLUE_AUDIENCE_Auto_NEW")
 public class ScissorBLUE_AUDIENCE_Auto_NEW extends ScissorBaseAuto {
     private static final char parkDir = 'R';
-    private static final int tilesDriveToCenter = 1;
+    private static final int tilesDriveToCenter = 3;
 
     private float apriltagLeftDistance = 0f;
 
@@ -37,11 +37,11 @@ public class ScissorBLUE_AUDIENCE_Auto_NEW extends ScissorBaseAuto {
                 break;
             case 3:
                 // go under the stage door, closer to the alliance's side
-                apriltagLeftDistance = 21f+(apriltagSpacing+2);
+                apriltagLeftDistance = 40f;
                 encoderDrive(1000, 40, 0, 0, 40, 4);
                 encoderDrive(1000, 36, 36, 36, 36, 3);
                 //encoderDrive(1000,56,56,56,56,13);
-                encoderDrive(1400, -92, 92, 92, -92, 5);
+                encoderDrive(1400, -92, 92, 92, -92, 3);
                 break;
         }
         if (tilesDriveToCenter == 3) {
@@ -60,13 +60,13 @@ public class ScissorBLUE_AUDIENCE_Auto_NEW extends ScissorBaseAuto {
                     apriltagOffset = 2 * apriltagSpacing;
                     break;
             }
-            totalApriltagDistance = apriltagLeftDistance + apriltagOffset;
+            totalApriltagDistance = apriltagLeftDistance - apriltagOffset;
             encoderDrive(0500, -totalApriltagDistance, -totalApriltagDistance, -totalApriltagDistance, -totalApriltagDistance, 8);
         } else if (tilesDriveToCenter == 2) {
             switch (super.robot.zone) {
                 case 1:
                     // zone 1 (LEFT)
-                    apriltagOffset = 2 * apriltagSpacing;
+                    apriltagOffset = 0;
                     break;
                 case 2:
                     // zone 2 (CENTER)
@@ -75,7 +75,7 @@ public class ScissorBLUE_AUDIENCE_Auto_NEW extends ScissorBaseAuto {
                     break;
                 case 3:
                     // zone 3 (RIGHT)
-                    apriltagOffset = 0;
+                    apriltagOffset = 2 * apriltagSpacing;
                     break;
             }
             totalApriltagDistance = apriltagLeftDistance + apriltagOffset;
@@ -96,10 +96,10 @@ public class ScissorBLUE_AUDIENCE_Auto_NEW extends ScissorBaseAuto {
                     apriltagOffset = 2 * apriltagSpacing;
                     break;
             }
-            totalApriltagDistance = apriltagLeftDistance - apriltagOffset;
+            totalApriltagDistance = apriltagLeftDistance + apriltagOffset;
             encoderDrive(0500, totalApriltagDistance, totalApriltagDistance, totalApriltagDistance, totalApriltagDistance, 8);
         }
-        turnToHeading(90);
+        turnToHeading(-90);
         // place pixel
         goUp();
         adjustScissor(0.4, 0.2);
